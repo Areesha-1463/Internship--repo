@@ -91,7 +91,7 @@ function App() {
       <main id="scanner">
         <section className="hero">
           <div className="hero-text"><div className="hero-kicker"><ScanLine size={16}/> MESSAGE RISK ANALYSIS</div><h1>Think before<br className="hero-break"/> you click<span>.</span></h1><p>Analyze suspicious messages for spam patterns and common warning signs using a trained machine learning model.</p></div>
-          <div className="hero-side"><div className="hero-symbol"><Shield size={90} strokeWidth={1.1}/><div className="scan-mark"><ScanLine size={30}/></div></div><div className="hero-meta"><span><i/> NLP CLASSIFIER</span><strong>TF-IDF + Logistic Regression</strong><small>Messages analyzed locally · No external AI API</small></div></div>
+          <div className="hero-side"><div className="hero-symbol"><Shield size={90} strokeWidth={1.1}/><div className="scan-mark"><ScanLine size={30}/></div></div><div className="hero-meta"><span><i/> NLP CLASSIFIER</span><strong>TF-IDF + Logistic Regression</strong><small>No third-party prediction API</small></div></div>
         </section>
         {connectionError && <div className="connection-error" role="alert"><AlertTriangle size={18}/><span>{connectionError}</span><button onClick={()=>setAttempt(n=>n+1)}><RefreshCw size={14}/> Retry</button></div>}
         <section className="metrics" aria-label="Machine learning evaluation">
@@ -106,7 +106,7 @@ function App() {
             <form onSubmit={scan}>
               <div className="input-head"><label htmlFor="message">Message content</label><button type="button" className="text-btn" onClick={reset} disabled={pending || (!message && !result)}><Trash2 size={13}/> Clear</button></div>
               <textarea id="message" ref={editor} value={message} onChange={e=>updateMessage(e.target.value)} maxLength={2000} disabled={pending} placeholder="Paste the message you want to check…" rows={7}/>
-              <div className="under-input"><span><Shield size={13}/> Not saved to a server database</span><span>{message.length}/2000</span></div>
+              <div className="under-input"><span><Shield size={13}/> Avoid entering sensitive information</span><span>{message.length}/2000</span></div>
               <div className="examples"><span>Try an example</span><div>{EXAMPLES.map(ex=><button key={ex.name} type="button" disabled={pending} onClick={()=>updateMessage(ex.text)} className={message===ex.text?'selected':''}>{ex.type==='normal'?<CheckCircle2 size={13}/>:<AlertTriangle size={13}/>} {ex.name}</button>)}</div></div>
               {error && <div className="input-error" role="alert">{error}</div>}
               <button className="scan-button" type="submit" disabled={pending || !message.trim()}><ScanLine size={20}/>{pending?'Analyzing…':'Analyze message'}<ChevronRight size={20}/></button>
@@ -119,7 +119,7 @@ function App() {
               <div className={`verdict ${spam?'risky':'lower'}`}><div className="verdict-head"><span className="verdict-icon">{spam?<AlertTriangle size={27}/>:<Info size={27}/>}</span><div><span className="verdict-kicker">MODEL PREDICTION</span><h3>{spam?'Likely spam':'Lower spam likelihood'}</h3><p>{spam?'Pause and verify before taking action.':'This result does not prove the message is safe.'}</p></div></div><div className="score-label"><span>Estimated spam score</span><strong>{pct(result.spam_score)}</strong></div><div className="score-track" role="meter" aria-label="Estimated spam score" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(result.spam_score*100)}><div style={{width:`${result.spam_score*100}%`}}/></div><div className="score-scale"><span>Lower</span><span>Higher</span></div></div>
               <div className="indicators"><div className="indicators-title"><h3>Warning indicators</h3><span>{result.indicators.length} detected</span></div>{result.indicators.length ? <ul>{result.indicators.map(cue=>{const Icon = ICONS[cue.id] || Megaphone;return <li key={cue.id}><span className="cue-icon"><Icon size={18}/></span><div><strong>{cue.title}</strong><p>{cue.advice}</p></div></li>})}</ul>:<p className="no-flags"><Info size={15}/> No rule-based indicators found. Unknown scam tactics may still be present.</p>}</div>
             </>}
-            <div className="disclaimer"><Info size={17}/><p>This tool estimates historical SMS spam patterns, not verified fraud or sender identity. Never rely on a score alone when deciding whether to click, pay, or share information.</p></div>
+            <div className="disclaimer"><Info size={17}/><p>This tool estimates historical SMS spam patterns, not verified fraud or sender identity. Message text is processed by the app backend. Never rely on a score alone when deciding whether to click, pay, or share information.</p></div>
           </article>
         </section>
         <section className="secondary-grid" id="performance">

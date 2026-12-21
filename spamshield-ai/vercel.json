@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "flask",
+  "buildCommand": "npm --prefix frontend ci && npm --prefix frontend run build",
+  "functions": {
+    "main.py": {
+      "maxDuration": 60,
+      "includeFiles": "{backend/spam_model.joblib,backend/metrics.json,frontend/dist/**}",
+      "excludeFiles": "{frontend/node_modules/**,backend/data/**,backend/.venv/**,backend/test_app.py,backend/train.py}"
+    }
+  }
+}

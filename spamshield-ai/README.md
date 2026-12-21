@@ -160,8 +160,20 @@ From `frontend/`, `npm ci && npm run build` verifies the React production build.
 
 ## Limitations and privacy
 
-This is a machine learning internship project, **not a fraud verification or cybersecurity service**. The training corpus is historical and predominantly English SMS. The classifier may struggle with modern scams, new languages, links, and manipulated text. A low spam score does not prove a message is legitimate; a high score does not prove fraud. Independently verify the sender before paying, opening suspicious links, or sharing information. The app analyzes the message text locally and does not contact the message's links, use a third-party prediction API, or store raw message text in a database.
+This is a machine learning internship project, **not a fraud verification or cybersecurity service**. The training corpus is historical and predominantly English SMS. The classifier may struggle with modern scams, new languages, links, and manipulated text. A low spam score does not prove a message is legitimate; a high score does not prove fraud. Independently verify the sender before paying, opening suspicious links, or sharing information. The app analyzes message text on the Flask backend (locally during development; on the hosting server when deployed). It does not contact the message's links, use a third-party prediction API, or store raw message text in a database. Avoid submitting sensitive information to the hosted demo.
 
 ## Data attribution
 
 Almeida, T. & Hidalgo, J. (2011). *SMS Spam Collection* [Dataset]. UCI Machine Learning Repository. [https://doi.org/10.24432/C5CC84](https://doi.org/10.24432/C5CC84). Dataset licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The training process deduplicates messages and learns model features from the dataset. The original corpus is downloaded separately from UCI, not reproduced here.
+
+## Deploy on Vercel
+
+The repository includes a Vercel configuration and a Flask WSGI entrypoint. Import the GitHub repository in Vercel and set:
+
+- Project name: `spamshield-ai` (subject to availability)
+- Root directory: `spamshield-ai`
+- Framework preset: Flask
+- Build command: use the repository configuration (`npm --prefix frontend ci && npm --prefix frontend run build`)
+- Output directory: leave at the Flask framework default
+
+Vercel builds the React frontend and runs Flask as a Python function. After deployment, verify the home page, `/api/health`, and a message prediction before sharing the production URL. The project does not require any secret API key.
